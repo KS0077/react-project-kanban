@@ -8,22 +8,26 @@ import Team from "./pages/Team";
 import Profile from "./pages/Profile";
 import Analytics from "./pages/Analytics";
 import PrivateRoute from "./routes/PrivateRoute";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { setUserFromStorage } from "./features/auth/authSlice";
 
 function App() {
   const dispatch = useDispatch();
+  const [rehydrated, setRehydrated] = useState(false);
 
   useEffect(() => {
-    // On app load, check localStorage for user and token
     const token = localStorage.getItem("token");
     const user = localStorage.getItem("user");
     if (token && user) {
       dispatch(setUserFromStorage({ token, user: JSON.parse(user) }));
     }
+    setRehydrated(true);
   }, [dispatch]);
 
+  if (!rehydrated) {
+    return <div>Loading...</div>; // Or a spinner component
+  }
   return (
     <BrowserRouter>
       <Routes>
@@ -39,7 +43,7 @@ function App() {
           }
         />
         <Route
-          path="/board"
+          path="/board/:id"
           element={
             <PrivateRoute>
               <Board />

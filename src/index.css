@@ -1,1 +1,24 @@
 @import "tailwindcss";
+/* Ensure the columns container fits nicely */
+.columns-container {
+  @apply flex gap-6 overflow-x-auto max-h-[70vh];
+}
+
+/* Fixed width for columns to prevent layout shifts during drag */
+.kanban-column {
+  @apply flex-shrink-0 w-80 flex flex-col rounded-lg p-4;
+}
+
+/* Dragged task overlay fixes */
+.task-card-dragging {
+  position: relative;
+  z-index: 1000 !important;
+  cursor: grab;
+}
+
+/* Optional: smooth color transition for columns */
+.kanban-column {
+  transition: background-color 0.3s ease;
+}
+
+/* Input styling already included in inline Tailwind classes */

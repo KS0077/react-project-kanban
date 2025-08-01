@@ -24,6 +24,7 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
       state.user = action.payload.user;
       state.token = action.payload.token;
+      //   console.log("State Updated");
     },
   },
 });
